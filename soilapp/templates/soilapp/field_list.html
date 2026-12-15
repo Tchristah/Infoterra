@@ -1,0 +1,7 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}My fields | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Your account</p><h1>My fields</h1><p>Each field holds its own crop cycles, sensor records, soil readings and lab reports.</p></section>
+<div class="toolbar"><span>{{ fields|length }} field{{ fields|length|pluralize }}</span><a class="button" href="{% url 'field_create' %}">Add field</a></div>
+<div class="grid two">{% for field in fields %}<article class="card"><h3><a href="{% url 'field_detail' field.pk %}">{{ field.name }}</a></h3><p>{{ field.district }}, {{ field.get_province_display }}</p><p class="muted">{% if field.soil_type %}{{ field.soil_type }}{% else %}Soil type not set{% endif %}</p><a href="{% url 'field_detail' field.pk %}">Open field →</a></article>{% empty %}<div class="empty"><h3>No fields yet</h3><p>Add a field to start saving soil information.</p><a class="button" href="{% url 'field_create' %}">Add first field</a></div>{% endfor %}</div>
+{% endblock %}

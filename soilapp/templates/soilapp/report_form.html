@@ -1,0 +1,6 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}{{ title }} | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow"><a href="{% url 'report_list' %}">Lab reports</a></p><h1>{{ title }}</h1><p>Use measured values from the laboratory document. Guidance should cite its source; no automatic N/P/K prescription is made.</p></section>
+<section class="form-panel"><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<div class="actions"><button class="primary" type="submit">Save lab report</button><a class="button secondary" href="{% url 'report_list' %}">Cancel</a></div></form></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}{{ title }} | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow"><a href="{% url 'field_list' %}">My fields</a></p><h1>{{ title }}</h1><p>Location is recorded by province and district; coordinates are optional.</p></section>
+<section class="form-panel"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button class="primary" type="submit">Save field</button>{% if field %}<a class="button secondary" href="{% url 'field_detail' field.pk %}">Cancel</a>{% else %}<a class="button secondary" href="{% url 'field_list' %}">Cancel</a>{% endif %}</div></form></section>
+{% endblock %}

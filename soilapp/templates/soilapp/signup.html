@@ -1,0 +1,6 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}Create account | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Farmer account</p><h1>Create account</h1><p>Set up an account to keep your own fields, soil readings and lab reports.</p></section>
+<section class="form-panel"><form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary" type="submit">Create account</button></form><p>Already registered? <a href="{% url 'login' %}">Log in</a>.</p></section>
+{% endblock %}

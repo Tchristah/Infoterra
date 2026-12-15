@@ -1,0 +1,17 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}Soil reading | Infoterra{% endblock %}
+{% block content %}
+<p class="eyebrow"><a href="{% url 'field_detail' reading.field_id %}">{{ reading.field.name }}</a> / Soil reading</p>
+<div class="toolbar"><div><h1>{{ reading.measured_at|date:'Y-m-d H:i' }}</h1><p class="muted">{{ reading.field.district }}, {{ reading.field.get_province_display }}</p></div><div class="inline-actions"><a class="button secondary small" href="{% url 'reading_update' reading.pk %}">Edit</a><a class="button secondary small" href="{% url 'reading_delete' reading.pk %}">Delete</a></div></div>
+<div class="grid two"><section class="panel"><h2>Measurements</h2><dl class="field-meta">
+<dt>Moisture raw</dt><dd>{{ reading.soil_moisture_raw_pct|default:'—' }}{% if reading.soil_moisture_raw_pct != None %}%{% endif %}</dd>
+<dt>Moisture calibrated</dt><dd>{{ reading.soil_moisture_pct|default:'—' }}{% if reading.soil_moisture_pct != None %}%{% endif %}</dd>
+<dt>Soil temperature</dt><dd>{{ reading.soil_temperature_c|default:'—' }}{% if reading.soil_temperature_c != None %} °C{% endif %}</dd>
+<dt>pH</dt><dd>{{ reading.ph|default:'—' }}</dd><dt>EC</dt><dd>{{ reading.ec_us_cm|default:'—' }}{% if reading.ec_us_cm != None %} µS/cm{% endif %}</dd>
+<dt>N / P / K</dt><dd>{{ reading.nitrogen_mg_kg|default:'—' }} / {{ reading.phosphorus_mg_kg|default:'—' }} / {{ reading.potassium_mg_kg|default:'—' }} mg/kg{% if reading.npk_is_experimental %} (experimental){% endif %}</dd>
+<dt>Quality</dt><dd>{{ reading.get_quality_display }} · {{ reading.get_confidence_display }} confidence</dd>
+<dt>Crop cycle</dt><dd>{{ reading.crop_cycle|default:'Not linked' }}</dd><dt>Sensor</dt><dd>{{ reading.sensor|default:'Manual entry' }}</dd>
+<dt>Calibration</dt><dd>{{ reading.calibration|default:'Not linked' }}</dd><dt>Notes</dt><dd>{{ reading.notes|default:'—' }}</dd>
+</dl></section>
+<section class="panel"><h2>Water-status guidance</h2>{% if reading.recommendation %}<p><span class="status {{ reading.recommendation.status }}">{{ reading.recommendation.get_status_display }}</span></p><h3>{{ reading.recommendation.summary }}</h3><p>{{ reading.recommendation.action_text }}</p><h3>Evidence</h3><p class="data-reading">{{ reading.recommendation.evidence }}</p><p class="meta">Confidence: {{ reading.recommendation.get_confidence_display }} · Rule: {{ reading.recommendation.rule_version }}</p>{% else %}<p>No assessment available. Re-save this reading to produce a rule-based assessment.</p>{% endif %}<p class="notice">This is decision support only. Check the crop and field; the system does not actuate irrigation.</p></section></div>
+{% endblock %}

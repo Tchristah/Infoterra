@@ -1,0 +1,20 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}Infoterra | Soil & climate{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Rwanda · Field decision support</p>
+  <h1>Soil information for better field decisions.</h1>
+  <p>Keep field records, review soil readings and lab results, and see cautious guidance with the evidence behind it.</p>
+  {% if user.is_authenticated %}<div class="actions"><a class="button" href="{% url 'dashboard' %}">Open dashboard</a><a class="button secondary" href="{% url 'field_create' %}">Add a field</a></div>
+  {% else %}<div class="actions"><a class="button" href="{% url 'signup' %}">Create farmer account</a><a class="button secondary" href="{% url 'login' %}">Log in</a></div>{% endif %}
+</section>
+<section>
+  <h2>What you can do</h2>
+  <div class="grid">
+    <article class="card"><h3>Keep field records</h3><p>Add a field, location, crop cycle and sensor details. Your private field data is tied to your account.</p></article>
+    <article class="card"><h3>Review soil information</h3><p>Record moisture, temperature, pH, EC and lab N/P/K results. Export a soil test report for later use.</p></article>
+    <article class="card"><h3>Understand the evidence</h3><p>See water-status guidance with data quality, calibration, crop threshold and forecast context.</p></article>
+  </div>
+</section>
+<p class="notice"><strong>Prototype limits:</strong> no device is connected yet. Entered readings are not automatically verified. N/P/K sensor values are experimental and are not used to prescribe fertilizer. Advice is not a substitute for a laboratory result, RwaSIS or a qualified agronomist.</p>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}Confirm delete | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Confirm</p><h1>Delete this record?</h1><p>{{ object }}</p><p>This also removes data linked to this record where indicated by the relationship.</p></section>
+<section class="form-panel"><form method="post">{% csrf_token %}<div class="actions"><button class="danger" type="submit">Delete</button><a class="button secondary" href="{% url cancel_url cancel_pk %}">Cancel</a></div></form></section>
+{% endblock %}

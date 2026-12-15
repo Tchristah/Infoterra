@@ -1,0 +1,6 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}{{ title }} | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow"><a href="{% url cancel_url cancel_pk %}">Back to field</a></p><h1>{{ title }}</h1></section>
+<section class="form-panel"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button class="primary" type="submit">Save</button><a class="button secondary" href="{% url cancel_url cancel_pk %}">Cancel</a></div></form></section>
+{% endblock %}

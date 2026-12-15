@@ -1,0 +1,12 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}Dashboard | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Farmer dashboard</p><h1>Hello, {{ user.first_name|default:user.username }}</h1><p>Your field records and latest soil readings.</p></section>
+<div class="stats"><div class="stat"><strong>{{ field_count }}</strong><span>My fields</span></div><div class="stat"><strong>{{ reading_count }}</strong><span>Soil readings</span></div></div>
+<div class="actions"><a class="button" href="{% url 'field_create' %}">Add a field</a><a class="button secondary" href="{% url 'reading_create' %}">Add a soil reading</a><a class="button secondary" href="{% url 'report_create' %}">Add lab report</a></div>
+<div class="toolbar"><h2>Recent readings</h2><a href="{% url 'reading_list' %}">All readings</a></div>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Measured</th><th>Moisture</th><th>Status</th></tr></thead><tbody>
+{% for reading in readings %}<tr><td><a href="{% url 'reading_detail' reading.pk %}">{{ reading.field.name }}</a></td><td>{{ reading.measured_at|date:'Y-m-d H:i' }}</td><td>{% if reading.soil_moisture_pct != None %}{{ reading.soil_moisture_pct }}%{% else %}—{% endif %}</td><td>{% if reading.recommendation %}<span class="status {{ reading.recommendation.status }}">{{ reading.recommendation.get_status_display }}</span>{% else %}Not assessed{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4">No readings yet. Add a field, then enter a reading.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

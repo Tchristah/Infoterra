@@ -1,0 +1,6 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}Rwanda soil library | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Public reference library</p><h1>Soil information</h1><p>Browse published Rwanda soil references. National soil-group descriptions are broad summaries; regional and field soil properties vary. Use a local survey or soil test for field decisions.</p></section>
+<div class="grid two">{% for item in references %}<article class="card"><h3>{{ item.name }}</h3><p class="meta">{{ item.get_province_display|default:'Rwanda' }}{% if item.district %} · {{ item.district }}{% endif %}{% if item.texture %} · {{ item.texture }}{% endif %}</p><p>{{ item.description }}</p>{% if item.characteristics %}<p>{{ item.characteristics }}</p>{% endif %}{% if item.source_name %}<p class="source">Source: {% if item.source_url %}<a href="{{ item.source_url }}">{{ item.source_name }}</a>{% else %}{{ item.source_name }}{% endif %}{% if item.reviewed_at %} · Reviewed {{ item.reviewed_at }}{% endif %}</p>{% endif %}</article>{% empty %}<div class="empty"><h3>Reference library is being prepared</h3><p>Soil references can be added by the administrator using national soil information sources.</p><a href="https://rwasis.rab.gov.rw/">Visit RwaSIS</a></div>{% endfor %}</div>
+{% endblock %}

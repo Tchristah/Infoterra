@@ -1,0 +1,6 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}{{ title }} | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow"><a href="{% url 'reading_list' %}">Readings</a></p><h1>{{ title }}</h1><p>N/P/K sensor values are experimental. Lab results should be entered as lab reports.</p></section>
+<section class="form-panel"><form method="post">{% csrf_token %}<div class="checkbox-list">{{ form.as_p }}</div><div class="actions"><button class="primary" type="submit">Save reading</button><a class="button secondary" href="{% url 'reading_list' %}">Cancel</a></div></form></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'soilapp/base.html' %}
+{% block title %}Crop health references | Infoterra{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Public reference library</p><h1>Crop health information</h1><p>Province labels reflect broad agro-ecological zones in the cited planning source, not confirmed current disease prevalence in a district. The source table does not describe diagnostic symptoms. Symptoms can overlap; confirm diagnosis with an agricultural extension officer before treatment.</p></section>
+<div class="grid two">{% for guide in guides %}<article class="card"><p class="eyebrow">{{ guide.crop }}{% if guide.region %} · {{ guide.region }}{% endif %}</p><h3>{{ guide.name }}</h3><p><strong>Symptoms:</strong> {{ guide.symptoms|default:'See the linked source; this entry does not provide diagnostic symptom guidance.' }}</p><p><strong>Management information:</strong> {{ guide.management_notes }}</p><p class="source">Source: <a href="{{ guide.source_url }}">{{ guide.source_name }}</a>{% if guide.reviewed_at %} · Reviewed {{ guide.reviewed_at }}{% endif %}</p></article>{% empty %}<div class="empty"><h3>No entries yet</h3><p>Verified crop-health references will appear here once loaded by the administrator.</p></div>{% endfor %}</div>
+{% endblock %}
